@@ -1,0 +1,8 @@
+# Personal backups must never be committed
+zshrc.backup
+*.backup
+*.bak
+
+# Local editor / OS files
+.DS_Store
+*~
