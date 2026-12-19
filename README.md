@@ -25,25 +25,25 @@ The prompt displays your username and hostname on the first line, followed by th
 - Warning if `~/.zshrc` has been edited after installation
 - No `sudo`, cloud service, or package installation required by the installer
 
-## Supported systems
+## Linux distribution compatibility
 
-Kali-Style-ZSH targets **Linux distributions that provide Zsh**. It should be usable on distributions such as:
+This project is designed for Linux systems with **Zsh and Bash** installed. The following distributions and families are compatibility targets:
 
-- Debian
-- Ubuntu and Ubuntu-based distributions (for example Linux Mint and Pop!_OS)
-- Fedora
-- Arch Linux and Arch-based distributions (for example Manjaro)
-- openSUSE
+- **Kali Linux** and **Debian**
+- **Ubuntu** and derivatives such as **Linux Mint** and **Pop!_OS**
+- **Fedora**
+- **Arch Linux** and derivatives such as **Manjaro**
+- **openSUSE**
 
-These are intended compatibility targets, not a claim that every distribution and release has been tested. The core prompt and aliases use Zsh features and standard command-line tools. Optional plugin loading checks common package-manager locations and the Oh My Zsh custom plugin directory.
+These are target distributions, **not a list of systems verified by automated tests**. Compatibility may vary by release. The aliases use `ls --color=auto` and `grep --color=auto`, so those commands must support the `--color=auto` option. Optional plugin loading recognizes common system package paths and the Oh My Zsh custom plugin directory.
 
-**Requirement:** Zsh must already be installed. The installer does not install Zsh or other packages. Install it using your distribution's package manager if needed.
+Zsh and Bash must already be installed; the installer does not install either shell or any packages. Install them with your distribution's package manager before running the installer.
 
 ## Requirements
 
 - Linux
-- Zsh
-- `bash` to run the installer and uninstaller
+- Zsh for the configuration
+- Bash to run the installer and uninstaller
 
 Optional (not required):
 
