@@ -1,44 +1,70 @@
 # Kali-Style-ZSH
 
-A lightweight, Kali-inspired Zsh configuration for Linux, featuring a two-line colored prompt, useful aliases, command history settings, and optional plugin support.
+A lightweight, Kali-inspired Zsh configuration for Linux. It adds a clean two-line prompt, useful aliases, convenient history settings, and optional support for popular Zsh plugins.
 
-> This project is inspired by Kali's terminal style. It is an independent community configuration and is not affiliated with or endorsed by Kali Linux.
+Kali-Style-ZSH is designed to be simple, easy to customize, and reversible: the installer backs up your existing `~/.zshrc`, and the uninstaller can restore it.
+
+> **Disclaimer:** This is an independent community project inspired by Kali Linux's terminal prompt style. It is not affiliated with, sponsored by, or endorsed by Offensive Security or the Kali Linux project.
 
 ## Features
 
-- Two-line prompt with username, hostname, and current directory
-- Teal/green, blue, and white prompt colors
-- Useful `ls`, `grep`, `ll`, and `la` aliases
-- Zsh history settings
-- Optional support for `zsh-autosuggestions`
-- Optional support for `zsh-syntax-highlighting`
-- Backup before installation
-- Reversible installation with an uninstall script
+- Two-line, Kali-inspired prompt showing your username, hostname, and current directory
+- Green, blue, and white prompt colors
+- Useful aliases: `ll`, `la`, and colorized `ls` / `grep`
+- Zsh history configuration
+- Optional integration with `zsh-autosuggestions`
+- Optional integration with `zsh-syntax-highlighting`
+- Automatic backup of an existing `~/.zshrc` before installation
+- Uninstaller with a confirmation step before restoring the backup
+- Warning if `~/.zshrc` has been edited after installation
+- No `sudo`, cloud service, or package installation required by the installer
+
+## Supported systems
+
+Kali-Style-ZSH targets **Linux distributions that provide Zsh**. It should be usable on distributions such as:
+
+- Kali Linux
+- Debian
+- Ubuntu and Ubuntu-based distributions (for example Linux Mint and Pop!_OS)
+- Fedora
+- Arch Linux and Arch-based distributions (for example Manjaro)
+- openSUSE
+
+These are intended compatibility targets, not a claim that every distribution and release has been tested. The core prompt and aliases use Zsh features and standard command-line tools. Optional plugin loading checks common package-manager locations and the Oh My Zsh custom plugin directory.
+
+**Requirement:** Zsh must already be installed. The installer does not install Zsh or other packages. Install it using your distribution's package manager if needed.
 
 ## Requirements
 
 - Linux
 - Zsh
+- `bash` to run the installer and uninstaller
 
-Optional plugins are detected if already installed. The installer does not install packages or change system package settings.
+Optional (not required):
 
-## Install
+- `zsh-autosuggestions`
+- `zsh-syntax-highlighting`
 
-Clone or download this repository, then run:
+If the optional plugins are not installed, the configuration still works; their extra features simply remain unavailable.
+
+## Installation
+
+1. Download or clone this repository.
+2. Open a terminal in the project directory.
+3. Make the scripts executable and run the installer:
 
 ```bash
-cd Kali-Style-ZSH
 chmod +x install.sh uninstall.sh
 ./install.sh
 ```
 
-The installer backs up an existing `~/.zshrc` under:
+The installer saves an existing `~/.zshrc` in:
 
 ```text
 ~/.local/state/kali-style-zsh/backups/
 ```
 
-It does not overwrite an existing original backup record on reinstall. If the project is already installed, the installer asks before replacing the active configuration.
+If the project is already installed, the installer asks before replacing the active configuration. It does not overwrite the original backup record.
 
 Start a new Zsh session, or run:
 
@@ -46,7 +72,7 @@ Start a new Zsh session, or run:
 exec zsh
 ```
 
-## Restore your previous configuration
+## Restore your previous configuration / uninstall
 
 From the project directory, run:
 
@@ -54,30 +80,43 @@ From the project directory, run:
 ./uninstall.sh
 ```
 
-If `~/.zshrc` has changed since installation, the uninstaller warns you and asks before replacing it with the original backup. The backup is kept after uninstalling.
+The uninstaller restores the backup created before installation. If `~/.zshrc` has changed since installation, it warns you and asks for confirmation before replacing it.
 
-If there was no `~/.zshrc` before installation, the uninstaller asks before removing the project-created file.
+The backup is kept after uninstalling. If no `~/.zshrc` existed before installation, the uninstaller asks before removing the configuration created by this project.
 
 ## Manual backup
 
-You can make an additional backup at any time:
+You can make an additional backup yourself:
 
 ```bash
 cp -p ~/.zshrc ~/.zshrc.manual-backup
 ```
 
-## Customize
+Keep your backup until you have confirmed that your original setup has been restored.
 
-Edit the project's `.zshrc` before installation. The active configuration is copied to `~/.zshrc` by the installer.
+## Customization
 
-## Safety notes
+Edit the project's `.zshrc` before running `install.sh`. The installer copies that file to `~/.zshrc`.
 
-- Review shell scripts before running them.
-- The installer changes only `~/.zshrc` and stores its state/backups under `~/.local/state/kali-style-zsh/`.
-- It does not use `sudo`.
-- It does not install software or modify system-wide configuration.
-- Keep your backup until you have confirmed that your previous setup is restored.
+You can customize the prompt colors, prompt layout, aliases, and history settings to suit your terminal.
+
+## What the installer changes
+
+The installer is intentionally limited:
+
+- Replaces the user's `~/.zshrc` after saving a backup
+- Stores its installation record and backup under `~/.local/state/kali-style-zsh/`
+
+It does not use `sudo`, modify system-wide configuration, install packages, or change other users' files.
+
+Review shell scripts before running them, especially when downloading software from the internet.
+
+## Project status and testing
+
+The initial release includes a simulated installation / restoration test using a temporary home directory. This checks backup creation, cancellation, and restoration logic. It is not a substitute for testing on every listed distribution.
+
+If you find a distribution-specific issue, please open an issue with your distribution name, version, Zsh version, and the relevant error output. Remove personal information before posting logs.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+This project is licensed under the MIT License. See [LICENSE](LICENSE).
