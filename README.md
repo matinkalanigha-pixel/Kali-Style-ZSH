@@ -23,7 +23,6 @@ Kali-Style-ZSH is designed to be simple, easy to customize, and reversible: the 
 
 Kali-Style-ZSH targets **Linux distributions that provide Zsh**. It should be usable on distributions such as:
 
-- Kali Linux
 - Debian
 - Ubuntu and Ubuntu-based distributions (for example Linux Mint and Pop!_OS)
 - Fedora
