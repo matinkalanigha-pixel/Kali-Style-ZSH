@@ -4,6 +4,12 @@ A lightweight, Kali-inspired Zsh configuration for Linux. It adds a clean two-li
 
 Kali-Style-ZSH is designed to be simple, easy to customize, and reversible: the installer backs up your existing `~/.zshrc`, and the uninstaller can restore it.
 
+## Prompt preview
+
+The prompt displays your username and hostname on the first line, followed by the current directory. The second line is where you enter commands.
+
+![Illustration of the two-line prompt, with the username, hostname, current directory, and command-entry line identified](assets/prompt-preview.svg)
+
 > **Disclaimer:** This is an independent community project inspired by Kali Linux's terminal prompt style. It is not affiliated with, sponsored by, or endorsed by Offensive Security or the Kali Linux project.
 
 ## Features
@@ -60,8 +66,10 @@ chmod +x install.sh uninstall.sh
 The installer saves an existing `~/.zshrc` in:
 
 ```text
-~/.local/state/kali-style-zsh/backups/
+${XDG_STATE_HOME:-$HOME/.local/state}/kali-style-zsh/backups/
 ```
+
+If `XDG_STATE_HOME` is not set, this resolves to `~/.local/state/kali-style-zsh/backups/`.
 
 If the project is already installed, the installer asks before replacing the active configuration. It does not overwrite the original backup record.
 
@@ -104,7 +112,7 @@ You can customize the prompt colors, prompt layout, aliases, and history setting
 The installer is intentionally limited:
 
 - Replaces the user's `~/.zshrc` after saving a backup
-- Stores its installation record and backup under `~/.local/state/kali-style-zsh/`
+- Stores its installation record and backup under `${XDG_STATE_HOME:-$HOME/.local/state}/kali-style-zsh/`
 
 It does not use `sudo`, modify system-wide configuration, install packages, or change other users' files.
 
