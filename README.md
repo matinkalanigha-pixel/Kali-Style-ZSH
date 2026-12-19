@@ -224,6 +224,14 @@ When reporting compatibility issues, include your Linux distribution and version
 
 This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
 
+## Attribution
+
+If you use, modify, or redistribute significant parts of this project, please preserve the original copyright and license notices.
+
+Repository: https://github.com/matinkalanigha-pixel/Kali-Style-ZSH
+
+Credits and attribution are appreciated.
+
 ## Author
 
 **Matin Kalanigha**
