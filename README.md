@@ -1,129 +1,236 @@
 # Kali-Style-ZSH
 
-A lightweight, Kali-inspired Zsh configuration for Linux. It adds a clean two-line prompt, useful aliases, convenient history settings, and optional support for popular Zsh plugins.
+A Kali Linux-inspired Zsh configuration for Linux systems.
 
-Kali-Style-ZSH is designed to be simple, easy to customize, and reversible: the installer backs up your existing `~/.zshrc`, and the uninstaller can restore it.
+Kali-Style-ZSH provides a clean, colorful, two-line terminal prompt and useful shell customizations without installing Kali Linux or changing your operating system.
 
-## Prompt preview
-
-The prompt displays your username and hostname on the first line, followed by the current directory. The second line is where you enter commands.
-
-![Illustration of the two-line prompt, with the username, hostname, current directory, and command-entry line identified](assets/prompt-preview.svg)
-
-> **Disclaimer:** This is an independent community project inspired by Kali Linux's terminal prompt style. It is not affiliated with, sponsored by, or endorsed by Offensive Security or the Kali Linux project.
+> **Note:** This project only customizes your Zsh shell. It does not install Kali Linux or replace your Linux distribution.
 
 ## Features
 
-- Two-line, Kali-inspired prompt showing your username, hostname, and current directory
-- Green, blue, and white prompt colors
-- Useful aliases: `ll`, `la`, and colorized `ls` / `grep`
-- Zsh history configuration
-- Optional integration with `zsh-autosuggestions`
-- Optional integration with `zsh-syntax-highlighting`
-- Automatic backup of an existing `~/.zshrc` before installation
-- Uninstaller with a confirmation step before restoring the backup
-- Warning if `~/.zshrc` has been edited after installation
-- No `sudo`, cloud service, or package installation required by the installer
+- Two-line terminal prompt inspired by Kali Linux.
+- Displays username, hostname, and current directory.
+- Useful aliases such as `ll` and `la`.
+- Configured command history.
+- Optional support for Zsh autosuggestions and syntax highlighting.
+- Automatic backup of the existing `.zshrc`.
+- Uninstaller to restore the previous configuration.
+- No root privileges required.
 
-## Linux distribution compatibility
+## Preview
 
-This project is designed for Linux systems with **Zsh and Bash** installed. The following distributions and families are compatibility targets:
-
-- **Kali Linux** and **Debian**
-- **Ubuntu** and derivatives such as **Linux Mint** and **Pop!_OS**
-- **Fedora**
-- **Arch Linux** and derivatives such as **Manjaro**
-- **openSUSE**
-
-These are target distributions, **not a list of systems verified by automated tests**. Compatibility may vary by release. The aliases use `ls --color=auto` and `grep --color=auto`, so those commands must support the `--color=auto` option. Optional plugin loading recognizes common system package paths and the Oh My Zsh custom plugin directory.
-
-Zsh and Bash must already be installed; the installer does not install either shell or any packages. Install them with your distribution's package manager before running the installer.
+![Kali-Style-ZSH Terminal Preview](assets/prompt-preview.svg)
 
 ## Requirements
 
 - Linux
-- Zsh for the configuration
-- Bash to run the installer and uninstaller
+- Zsh
+- Bash
+- Git
 
-Optional (not required):
-
-- `zsh-autosuggestions`
-- `zsh-syntax-highlighting`
-
-If the optional plugins are not installed, the configuration still works; their extra features simply remain unavailable.
+The installer does not automatically install missing dependencies.
 
 ## Installation
 
-1. Download or clone this repository.
-2. Open a terminal in the project directory.
-3. Make the scripts executable and run the installer:
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/matinkalanigha-pixel/Kali-Style-ZSH.git
+```
+
+### 2. Enter the project directory
+
+```bash
+cd Kali-Style-ZSH
+```
+
+### 3. Check dependencies
+
+```bash
+zsh --version
+bash --version
+git --version
+```
+
+### 4. Make the scripts executable
 
 ```bash
 chmod +x install.sh uninstall.sh
+```
+
+### 5. Run the installer
+
+```bash
 ./install.sh
 ```
 
-The installer saves an existing `~/.zshrc` in:
-
-```text
-${XDG_STATE_HOME:-$HOME/.local/state}/kali-style-zsh/backups/
-```
-
-If `XDG_STATE_HOME` is not set, this resolves to `~/.local/state/kali-style-zsh/backups/`.
-
-If the project is already installed, the installer asks before replacing the active configuration. It does not overwrite the original backup record.
-
-Start a new Zsh session, or run:
+### 6. Start Zsh
 
 ```bash
 exec zsh
 ```
 
-## Restore your previous configuration / uninstall
+Your new configuration should now be active.
 
-From the project directory, run:
+## Project Structure
+
+```text
+Kali-Style-ZSH/
+├── .zshrc
+├── install.sh
+├── uninstall.sh
+├── assets/
+│   └── prompt-preview.svg
+├── README.md
+└── LICENSE
+```
+
+| File | Description |
+|---|---|
+| `.zshrc` | Main Zsh configuration |
+| `install.sh` | Installs the configuration and creates a backup |
+| `uninstall.sh` | Removes the configuration and restores the previous one |
+| `assets/prompt-preview.svg` | Terminal prompt preview |
+| `LICENSE` | MIT License |
+
+## Backup and Restoration
+
+Before installing the new configuration, the installer creates a backup of the existing `.zshrc`.
+
+Backups are stored in:
+
+```text
+${XDG_STATE_HOME:-$HOME/.local/state}/kali-style-zsh/backups/
+```
+
+To remove the configuration and restore your previous one, run:
 
 ```bash
 ./uninstall.sh
 ```
 
-The uninstaller restores the backup created before installation. If `~/.zshrc` has changed since installation, it warns you and asks for confirmation before replacing it.
-
-The backup is kept after uninstalling. If no `~/.zshrc` existed before installation, the uninstaller asks before removing the configuration created by this project.
-
-## Manual backup
-
-You can make an additional backup yourself:
+You can also create a manual backup before installation:
 
 ```bash
 cp -p ~/.zshrc ~/.zshrc.manual-backup
 ```
 
-Keep your backup until you have confirmed that your original setup has been restored.
+## Configuration
 
-## Customization
+The main configuration is stored in `.zshrc`.
 
-Edit the project's `.zshrc` before running `install.sh`. The installer copies that file to `~/.zshrc`.
+You can edit this file to customize:
 
-You can customize the prompt colors, prompt layout, aliases, and history settings to suit your terminal.
+- Prompt appearance
+- Aliases
+- Command history
+- Shell options
+- Optional plugins
 
-## What the installer changes
+The following plugins are supported optionally:
 
-The installer is intentionally limited:
+- `zsh-autosuggestions`
+- `zsh-syntax-highlighting`
 
-- Replaces the user's `~/.zshrc` after saving a backup
-- Stores its installation record and backup under `${XDG_STATE_HOME:-$HOME/.local/state}/kali-style-zsh/`
+The basic configuration does not depend on these plugins.
 
-It does not use `sudo`, modify system-wide configuration, install packages, or change other users' files.
+## Linux Distribution Compatibility
 
-Review shell scripts before running them, especially when downloading software from the internet.
+The project primarily targets Linux distributions.
 
-## Project status and testing
+| Distribution | Compatibility Target |
+|---|---|
+| Kali Linux | Debian-based |
+| Debian | Debian-based |
+| Ubuntu | Debian-based |
+| Linux Mint | Ubuntu/Debian-based |
+| Fedora | RPM-based |
+| Arch Linux | Arch-based |
+| Manjaro | Arch-based |
+| openSUSE | RPM-based |
 
-The initial release includes a simulated installation / restoration test using a temporary home directory. This checks backup creation, cancellation, and restoration logic. It is not a substitute for testing on every listed distribution.
+**Testing notice:** The distributions above are compatibility targets, not a list of officially tested systems. The project has not been verified on every distribution or release.
 
-If you find a distribution-specific issue, please open an issue with your distribution name, version, Zsh version, and the relevant error output. Remove personal information before posting logs.
+The current configuration primarily targets Debian-based distributions. Other distributions have not been fully tested.
+
+If you successfully test the project on another distribution, contributions and compatibility reports are welcome.
+
+## Security and Scope
+
+Kali-Style-ZSH is designed to modify only the user's shell configuration.
+
+- Does not require root privileges.
+- Does not modify system-wide configuration.
+- Does not automatically install packages.
+- Does not download or execute remote scripts during installation.
+- Creates a backup before replacing the existing configuration.
+- Includes an uninstaller for restoration.
+
+Always review shell scripts before executing them.
+
+## Testing and Project Status
+
+The installation and restoration workflow includes simulated testing in a temporary home directory.
+
+These tests cover backup creation, cancellation, and restoration behavior.
+
+However, compatibility across all Linux distributions and releases has not been fully verified.
+
+## Troubleshooting
+
+### Zsh is not installed
+
+Install Zsh using your distribution's package manager, then run the installer again.
+
+### Permission denied
+
+Run:
+
+```bash
+chmod +x install.sh uninstall.sh
+```
+
+### Configuration changes are not visible
+
+Start a new Zsh session:
+
+```bash
+exec zsh
+```
+
+### Optional plugins are missing
+
+Optional plugins are not required for the basic configuration. Install them separately if you want their additional features.
+
+## Contributing
+
+Contributions, bug reports, and compatibility reports are welcome.
+
+1. Fork the repository.
+2. Create a new branch.
+3. Make your changes.
+4. Test your changes.
+5. Submit a Pull Request.
+
+Example:
+
+```bash
+git checkout -b feature/your-feature
+```
+
+When reporting compatibility issues, include your Linux distribution and version.
 
 ## License
 
-This project is licensed under the MIT License. See [LICENSE](LICENSE).
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
+
+## Author
+
+**Matin Kalanigha**
+
+- GitHub: https://github.com/matinkalanigha-pixel
+- Repository: https://github.com/matinkalanigha-pixel/Kali-Style-ZSH
+
+---
+
+Kali-Style-ZSH is an independent community project and is not affiliated with or endorsed by Offensive Security or the Kali Linux project.
