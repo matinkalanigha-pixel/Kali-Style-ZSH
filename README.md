@@ -140,7 +140,7 @@ Kali-Style-ZSH is designed to work across Linux distributions that support Zsh.
 
 The core configuration is generally distribution-independent. However, installation steps, available packages, file paths, or certain configuration details may need adjustments depending on the distribution.
 
-The project has not been tested on every Linux distribution, so compatibility may vary.
+Although the project is designed to work across Linux distributions, compatibility has not been independently verified on every distribution or release.
 
 If you successfully use the project on a distribution that has not been tested, compatibility reports and contributions are welcome.
 
