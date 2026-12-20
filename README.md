@@ -134,6 +134,8 @@ The following plugins are supported optionally:
 
 The basic configuration does not depend on these plugins.
 
+For users looking for a full Zsh framework, see [Oh My Zsh](https://github.com/ohmyzsh/ohmyzsh). It is a separate project and is not required by Kali-Style-ZSH.
+
 ## Linux Distribution Compatibility
 
 Kali-Style-ZSH is designed to work across Linux distributions that support Zsh.
