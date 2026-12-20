@@ -149,11 +149,13 @@ The project primarily targets Linux distributions.
 | Manjaro | Arch-based |
 | openSUSE | RPM-based |
 
-**Testing notice:** The distributions above are compatibility targets, not a list of officially tested systems. The project has not been verified on every distribution or release.
+Kali-Style-ZSH is designed to work across Linux distributions that support Zsh.
 
-The current configuration primarily targets Debian-based distributions. Other distributions have not been fully tested.
+The core configuration is generally distribution-independent. However, installation steps, available packages, file paths, or certain configuration details may need adjustments depending on the distribution.
 
-If you successfully test the project on another distribution, contributions and compatibility reports are welcome.
+The project has not been tested on every Linux distribution, so compatibility may vary.
+
+If you successfully use the project on a distribution that has not been tested, compatibility reports and contributions are welcome.
 
 ## Security and Scope
 
