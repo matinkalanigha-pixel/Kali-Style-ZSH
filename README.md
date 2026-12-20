@@ -136,19 +136,6 @@ The basic configuration does not depend on these plugins.
 
 ## Linux Distribution Compatibility
 
-The project primarily targets Linux distributions.
-
-| Distribution | Compatibility Target |
-|---|---|
-| Kali Linux | Debian-based |
-| Debian | Debian-based |
-| Ubuntu | Debian-based |
-| Linux Mint | Ubuntu/Debian-based |
-| Fedora | RPM-based |
-| Arch Linux | Arch-based |
-| Manjaro | Arch-based |
-| openSUSE | RPM-based |
-
 Kali-Style-ZSH is designed to work across Linux distributions that support Zsh.
 
 The core configuration is generally distribution-independent. However, installation steps, available packages, file paths, or certain configuration details may need adjustments depending on the distribution.
