@@ -41,6 +41,12 @@ else
 fi
 
 tmp_file="$(mktemp "$HOME/.zshrc.kali-style.XXXXXX")"
+cleanup_tmp_file() {
+    if [[ -n "${tmp_file:-}" ]]; then
+        rm -f -- "$tmp_file"
+    fi
+}
+trap cleanup_tmp_file EXIT
 cp -- "$SOURCE_FILE" "$tmp_file"
 chmod 600 "$tmp_file"
 mv -f -- "$tmp_file" "$TARGET_FILE"
